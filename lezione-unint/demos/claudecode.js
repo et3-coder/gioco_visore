@@ -1,7 +1,7 @@
 // La scheda Code dell'app desktop di Claude: schermata vera della sessione in cui è nato "I tre amici robot"
 // (img/claude-code.png, ritagliata senza la barra laterale). Sopra ci sono 7 zone cliccabili:
 // le posizioni sono in percentuale dell'immagine [sinistra, alto, larghezza, altezza].
-import { $, $$ } from '../util.js?v=20261208b';
+import { $, $$ } from '../util.js?v=20261208c';
 
 const ZONES = [
   { name: 'La cartella di lavoro', box: [74.6, 1.5, 25, 10.5],
@@ -30,7 +30,7 @@ const ZONES = [
 export function html() {
   return `<div class="row grow" style="gap:24px">
     <div class="ccshot">
-      <img src="img/claude-code.png" alt="La scheda Code dell’app desktop di Claude durante la sessione del gioco dei robot">
+      <img src="img/claude-code.png" onerror="this.parentElement.classList.add('noimg')" alt="La scheda Code dell’app desktop di Claude durante la sessione del gioco dei robot">
       ${ZONES.map((z, i) => `<button class="zone" data-z="${i}" style="left:${z.box[0]}%;top:${z.box[1]}%;width:${z.box[2]}%;height:${z.box[3]}%"><span class="ccnum">${i + 1}</span></button>`).join('')}
     </div>
     <div class="col" style="gap:12px">

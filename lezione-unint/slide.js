@@ -1,11 +1,11 @@
 // Slide della lezione "Videogiochi nei mondi virtuali con il vibe coding" (UNINT, LM-52, corso di IA).
 // 90 minuti, due relatori. Frecce per avanzare, N per le note, F per lo schermo intero, T per il cronometro.
 // Nessun dato viene salvato: il quiz resta solo nella pagina aperta.
-import { $, $$, esc, flipCards, bindFlips } from './util.js?v=20261208b';
-import * as vibesim from './demos/vibesim.js?v=20261208b';
-import * as anatomy from './demos/anatomy.js?v=20261208b';
-import * as colab from './demos/colab.js?v=20261208b';
-import * as claudecode from './demos/claudecode.js?v=20261208b';
+import { $, $$, esc, flipCards, bindFlips } from './util.js?v=20261208c';
+import * as vibesim from './demos/vibesim.js?v=20261208c';
+import * as anatomy from './demos/anatomy.js?v=20261208c';
+import * as colab from './demos/colab.js?v=20261208c';
+import * as claudecode from './demos/claudecode.js?v=20261208c';
 
 // Nomi di chi parla: cambiateli qui (A e B compaiono nelle note di ogni slide)
 const SPEAKERS = { A: 'Elena', B: 'Luca' };
