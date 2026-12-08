@@ -102,6 +102,7 @@ Vincoli tecnici:
 - Dentro l'HTML usa three.js 0.160 come modulo ES importato da https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js (niente importmap, niente file locali, niente immagini esterne).
 - Crea le forme con le geometrie di three.js (scatole, sfere, coni, cilindri).
 - Il riquadro di gioco deve essere alto 480 px e ricevere i tasti solo dopo un clic (tabindex="0").
+- Deve funzionare con il Colab gratuito e il runtime standard: niente GPU, niente chiavi API, niente servizi a pagamento, niente librerie da installare con pip.
 - Codice commentato in italiano, semplice da capire per chi sta imparando.`;
 }
 
@@ -113,7 +114,7 @@ export function builderHTML() {
     </div>
     <div class="col" style="flex:1.05;gap:10px">
       <div class="prompt grow" id="pbOut"></div>
-      <div class="row" style="gap:12px;align-items:center"><button class="btn o" id="pbCopy">📋 Copia il prompt</button><span class="small">Incollalo in Gemini, dentro Colab</span></div>
+      <div class="row" style="gap:12px;align-items:center"><button class="btn o" id="pbCopy">📋 Copia il prompt</button><span class="small">Incollalo in Gemini: in Colab oppure su gemini.google.com (gratis)</span></div>
     </div>
   </div>`;
 }
@@ -143,9 +144,9 @@ export function starterHTML() {
   return `<div class="row grow" style="gap:24px">
     <div class="code" style="flex:1.6;font-size:13.5px">${codeHTML(STARTER.split('\n'))}</div>
     <div class="col" style="gap:16px">
-      <div class="card accent"><h3>Come si usa</h3><ul style="padding-left:24px"><li style="font-size:21px">Copia, incolla in una cella di Colab, ▶ esegui.</li><li style="font-size:21px">Clicca sul gioco, poi usa le frecce.</li><li style="font-size:21px">Poi chiedi a Gemini di modificarlo: “aggiungi…”, “cambia…”.</li></ul></div>
+      <div class="card accent"><h3>Come si usa</h3><ul style="padding-left:24px"><li style="font-size:21px">Copia, incolla in una cella di Colab, ▶ esegui.</li><li style="font-size:21px">Clicca sul gioco, poi usa le frecce.</li><li style="font-size:21px">Poi chiedi modifiche a Gemini (in Colab o su gemini.google.com): “aggiungi…”, “cambia…”.</li></ul></div>
       <button class="btn o big" id="stCopy">📋 Copia la cella</button>
-      <p class="small">È anche il gioco “minimo” da cui partire se il prompt non funziona al primo colpo.</p>
+      <p class="small">Funziona da sola, senza nessuna IA e senza abbonamenti. È il gioco “minimo” da cui partire se il prompt non funziona al primo colpo.</p>
     </div>
   </div>`;
 }

@@ -5,6 +5,7 @@ import { $, $$, esc, flipCards, bindFlips } from './util.js';
 import * as vibesim from './demos/vibesim.js';
 import * as anatomy from './demos/anatomy.js';
 import * as colab from './demos/colab.js';
+import * as claudecode from './demos/claudecode.js';
 
 // ✏️ Nomi di chi parla: cambiateli qui (A e B compaiono nelle note di ogni slide)
 const SPEAKERS = { A: 'Relatore A', B: 'Relatore B' };
@@ -47,10 +48,10 @@ const SLIDES = [
     sec: 'Apertura',
     html: () => `${head('Programma', 'Cosa facciamo in 90 minuti')}
       <div class="grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:center">
-        ${[['🪄', 'Vibe coding', 'Programmare descrivendo: metodo e demo dal vivo', '21’'],
+        ${[['🪄', 'Vibe coding', 'Programmare descrivendo: metodo e demo dal vivo', '20’'],
           ['🥽', 'Mondi virtuali', 'VR, AR, WebXR e com’è fatto un mondo 3D', '15’'],
-          ['🤖', 'Il nostro caso', 'Due giochi veri creati con l’IA', '14’'],
-          ['💻', 'Laboratorio in Colab', 'Il vostro gioco 3D, con Gemini', '22’'],
+          ['🤖', 'Il nostro caso', 'Due giochi veri e come li abbiamo creati con Claude Code', '19’'],
+          ['💻', 'Laboratorio in Colab', 'Il vostro gioco 3D, gratis, con Gemini', '20’'],
           ['⚖️', 'Limiti e quiz', 'Cosa controllare sempre', '7’']]
           .map(([i, t, d, m]) => `<div class="card frag"><div class="row" style="justify-content:space-between;align-items:center"><div class="ico">${i}</div><span class="tag">${m}</span></div><h3>${t}</h3><p class="muted">${d}</p></div>`).join('')}
       </div>`,
@@ -112,7 +113,7 @@ const SLIDES = [
     html: () => `${head('Gli strumenti', 'Dove si fa il vibe coding')}
       <div class="grow" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-content:center">
         ${card('💬', 'Chatbot', 'Gemini, ChatGPT, Claude…<br>Si chiede, si copia il codice, si prova altrove.', 'accent frag')}
-        ${card('📓', 'Assistente nel notebook', '<b>Gemini in Google Colab</b>: scrive e corregge le celle dove le esegui. Lo userete oggi.', 'warn frag')}
+        ${card('📓', 'Assistente nel notebook', '<b>Gemini in Google Colab</b>: scrive e corregge le celle dove le esegui. Gratuito con un account Google, con limiti di uso. Lo userete oggi.', 'warn frag')}
         ${card('🧑‍💻', 'Agenti di programmazione', 'Claude Code, Cursor, Copilot…<br>Leggono e modificano interi progetti, eseguono comandi.', 'accent frag')}
         ${card('🌐', 'Generatori di app', 'Piattaforme che creano e pubblicano un’app intera da una descrizione.', 'accent frag')}
       </div>
@@ -144,7 +145,7 @@ const SLIDES = [
     sec: 'Vibe coding',
     html: () => `${head('Demo dal vivo', 'Costruiamo un mondo 3D a parole')}${vibesim.html()}`,
     init: vibesim.init,
-    notes: { t: 10, who: 'A', text: 'Fate proporre le richieste alla classe e scrivetele nel campo, oppure usate i suggerimenti. Ordine consigliato: prato → cubo che ruota → (il cubo NON ruota: aspettate che qualcuno se ne accorga, poi chiedete chi trova l’errore nel codice; 💡 lo evidenzia in rosso; il chip rosso chiede la correzione) → monete → giocatore → salto → “Rendilo più bello” (l’IA chiede di essere più precisi) → tramonto → VR. Per giocare: clic sul riquadro 3D, poi frecce e spazio. Le righe verdi sono quelle nuove. È una simulazione: le risposte sono preparate, ma il codice mostrato è three.js vero e corrisponde alla scena.' },
+    notes: { t: 9, who: 'A', text: 'Fate proporre le richieste alla classe e scrivetele nel campo, oppure usate i suggerimenti. Ordine consigliato: prato → cubo che ruota → (il cubo NON ruota: aspettate che qualcuno se ne accorga, poi chiedete chi trova l’errore nel codice; 💡 lo evidenzia in rosso; il chip rosso chiede la correzione) → monete → giocatore → salto → “Rendilo più bello” (l’IA chiede di essere più precisi) → tramonto → VR. Per giocare: clic sul riquadro 3D, poi frecce e spazio. Le righe verdi sono quelle nuove. È una simulazione: le risposte sono preparate, ma il codice mostrato è three.js vero e corrisponde alla scena.' },
   },
   {
     sec: 'Vibe coding',
@@ -235,7 +236,7 @@ const SLIDES = [
           <a class="btn big" href="../robot-vr/" target="_blank" rel="noopener" style="text-align:center">▶ Apri il gioco</a>
         </div>
       </div>`,
-    notes: { t: 6, who: 'B', text: 'Aprite il gioco in una nuova scheda (funziona anche sul PC col mouse) e mostrate un livello e la modalità “Coccole e lanci”. Se avete il visore, potete proiettarlo con la trasmissione (casting) del Quest. Raccontate come l’avete provato con i bambini.' },
+    notes: { t: 5, who: 'B', text: 'Aprite il gioco in una nuova scheda (funziona anche sul PC col mouse) e mostrate un livello e la modalità “Coccole e lanci”. Se avete il visore, potete proiettarlo con la trasmissione (casting) del Quest. Raccontate come l’avete provato con i bambini.' },
   },
   {
     sec: 'Il nostro caso',
@@ -285,6 +286,59 @@ const SLIDES = [
   },
   {
     sec: 'Il nostro caso',
+    html: () => `${head('Lo strumento', 'Come li abbiamo creati: Claude Code')}
+      <div class="row grow">
+        <div class="col" style="gap:16px">
+          <div class="card"><h3>💬 Un chatbot…</h3><p>risponde con del codice. Lo copi, lo incolli in un file, lo provi, torni in chat a dire cosa non va.</p></div>
+          <div class="card accent"><h3>🧑‍💻 …un agente di programmazione</h3><p>lavora <b>dentro la cartella del progetto</b> sul nostro PC: legge e modifica i file, esegue comandi, apre il gioco in un browser per provarlo, salva le versioni con Git.</p></div>
+          <p class="big frag">Noi l’abbiamo usato nella scheda <b>Code</b> dell’app desktop di Claude, su Windows.</p>
+        </div>
+        <div class="col" style="gap:16px">
+          <div class="card frag"><h3>🤖 Cosa fa lui</h3><ul><li>Scrive e modifica il codice</li><li>Prova il risultato e corregge i propri errori</li><li>Spiega cosa ha fatto</li></ul></div>
+          <div class="card frag"><h3>🧑 Cosa decidiamo noi</h3><ul><li>Cosa fare, per chi, con quale stile</li><li>Se il piano va bene</li><li>Quando salvare e pubblicare</li></ul></div>
+          <div class="card warn frag"><h3>💸 E voi?</h3><p>Claude Code richiede un abbonamento a pagamento. <b>Oggi non vi serve</b>: Colab e Gemini sono gratuiti.</p></div>
+        </div>
+      </div>`,
+    notes: { t: 2, who: 'B', text: 'Differenza chiave: il chatbot dà testo da copiare, l’agente agisce sui file e prova da solo. Non entrate nel dettaglio dei prezzi: basta dire che è a pagamento e che per il laboratorio non serve.' },
+  },
+  {
+    sec: 'Il nostro caso',
+    html: () => `${head('Com’è impostato', 'La scheda Code, pezzo per pezzo')}${claudecode.html()}`,
+    init: claudecode.init,
+    notes: { t: 2, who: 'B', text: 'Cliccate i numeri da 1 a 7 e raccontate come li avete usati voi. È uno schema semplificato, non l’interfaccia vera: se volete, a fine lezione mostrate l’app reale dal vostro PC. Punti da sottolineare: modalità piano (prima il piano, poi il codice), permessi (commit e push solo su richiesta), anteprima nel browser (si controlla da solo).' },
+  },
+  {
+    sec: 'Il nostro caso',
+    html: () => `${head('Una sessione vera', 'Come sono nate queste slide')}
+      <div class="tl" id="ssBtns"></div>
+      <div class="row grow">
+        <div class="col"><p class="small">Cosa abbiamo scritto noi</p><div class="prompt grow" id="ssWe" style="font-size:25px;display:flex;align-items:center"></div></div>
+        <div class="col"><p class="small">Cosa ha fatto Claude</p><div class="card grow" id="ssIt" style="justify-content:center"></div></div>
+      </div>`,
+    init(root) {
+      const S = [
+        ['🗣️', 'La richiesta', '“Devo fare una lezione al corso di LM-52 alla UNINT insieme a un’altra persona su come creare i videogiochi in mondi virtuali in vibe coding. Devo fare le slide e voglio che siano anche interattive.”', 'In <b>modalità piano</b>: ha letto le slide e i giochi già presenti nella cartella, senza modificare niente.'],
+        ['❓', 'Le domande', 'Abbiamo risposto: corso di intelligenza artificiale, 1 ora e 30, demo dentro le slide, italiano, gli studenti usano Google Colab.', 'Prima di scrivere ci ha chiesto taglio, durata, interattività, lingua, se parlare di Python e come ci dividiamo le parti.'],
+        ['📋', 'Il piano', 'Abbiamo letto il piano e l’abbiamo approvato.', 'Ha proposto la scaletta, i file da creare, le demo e come avrebbe controllato il risultato.'],
+        ['🛠️', 'Costruzione', '(nessuna richiesta: lavora da solo, noi seguiamo l’elenco delle attività)', 'Ha scritto una decina di file: il motore delle slide, le demo 3D con three.js, il laboratorio per Colab.'],
+        ['🐞', 'Errori trovati da solo', '(nessuna richiesta)', 'Aprendo le slide nel browser ha trovato e corretto: la scena 3D che non partiva, una demo che andava in errore all’apertura, un riquadro che usciva dalla slide.'],
+        ['✍️', 'Le nostre correzioni', '“Non voglio la parte su cos’è un LLM: sono studenti di IA.”<br><br>“La risposta giusta del quiz non può essere la più lunga.”', 'Ha tolto tre slide e ridistribuito i minuti; ha riscritto il quiz e misurato la lunghezza di tutte le risposte per controllare.'],
+        ['🚀', 'Online', '“Ho finito, fai il commit.” · “Sì, fai il push.”', 'Commit e push su GitHub; poi ha aperto il sito pubblicato e controllato che le demo funzionassero.'],
+        ['🔄', 'Questa parte', '“Vorrei spiegargli come abbiamo impostato Claude sulla modalità Code… e la parte su Colab non deve richiedere abbonamenti.”', 'Ha cercato se Gemini in Colab è gratuito, ha fatto un nuovo piano e ha scritto queste tre slide.'],
+      ];
+      $('#ssBtns', root).innerHTML = S.map(([i, t]) => `<button><span class="ico">${i}</span>${t}</button>`).join('');
+      const show = (k) => {
+        $('#ssWe', root).innerHTML = `<span>${S[k][2]}</span>`;
+        $('#ssIt', root).innerHTML = `<p style="font-size:27px">${S[k][3]}</p>`;
+        $$('#ssBtns button', root).forEach((b, i) => b.classList.toggle('sel', i === k));
+      };
+      $$('#ssBtns button', root).forEach((b, i) => (b.onclick = () => show(i)));
+      show(0);
+    },
+    notes: { t: 2, who: 'B', text: 'Cliccate le tappe da sinistra a destra. È la storia reale della sessione con cui sono state fatte queste slide (dicembre 2026). Messaggio: la parte di Claude è molta, ma ogni direzione l’abbiamo data noi, e ogni correzione nasce da qualcosa che abbiamo notato rivedendo.' },
+  },
+  {
+    sec: 'Il nostro caso',
     html: () => `${head('Bilancio', 'Chi ha fatto cosa')}
       <div class="row grow">
         <div class="card accent frag" style="flex:1"><h3>🤖 L’IA</h3><ul>
@@ -302,15 +356,16 @@ const SLIDES = [
     html: () => `${head('Laboratorio · 20 minuti', 'Il vostro gioco 3D, in Google Colab')}
       <div class="grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:center">
         ${[['1', '📓', 'Aprite Colab', '<b>colab.research.google.com</b> → Nuovo notebook'],
-          ['2', '✨', 'Aprite Gemini', 'Il pulsante Gemini nel notebook (o “genera” in una cella vuota)'],
-          ['3', '📋', 'Incollate il prompt', 'Lo costruite nella prossima slide e lo copiate'],
+          ['2', '✨', 'Scegliete l’IA (gratis)', 'Il pulsante Gemini nel notebook; se non c’è, <b>gemini.google.com</b> in un’altra scheda'],
+          ['3', '📋', 'Incollate il prompt', 'Lo costruite nella prossima slide. Se usate gemini.google.com, copiate la risposta in una cella'],
           ['4', '▶️', 'Eseguite la cella', 'Il gioco compare sotto la cella'],
           ['5', '🖱️', 'Cliccate e giocate', 'Clic sul gioco, poi le frecce'],
           ['6', '🔁', 'Chiedete modifiche', 'Una alla volta, provando ogni volta']]
           .map(([n, i, t, d]) => `<div class="card frag"><div class="row" style="align-items:center;gap:14px"><span class="tag o" style="font-size:22px">${n}</span><div class="ico">${i}</div></div><h3>${t}</h3><p>${d}</p></div>`).join('')}
       </div>
+      <div class="card warn" style="flex-direction:row;align-items:center;gap:18px;padding:14px 22px"><span style="font-size:38px">💸</span><p style="font-size:22px"><b>Costo zero.</b> Colab gratuito con il runtime standard (niente GPU, niente Colab Pro), three.js gratuito, nessuna chiave API, nessun abbonamento. Basta un account Google personale.</p></div>
       <p class="small center">Si può lavorare in coppia: uno scrive le richieste, l’altro gioca e trova gli errori. Poi ci si scambia.</p>`,
-    notes: { t: 2, who: 'AB', text: 'Il trucco tecnico: Colab mostra l’HTML prodotto da una cella Python, quindi un gioco three.js gira dentro il notebook senza installare niente. Python serve solo come “contenitore”. Il nome e la posizione del pulsante di Gemini in Colab possono cambiare: verificate prima della lezione.' },
+    notes: { t: 2, who: 'AB', text: 'Il trucco tecnico: Colab mostra l’HTML prodotto da una cella Python, quindi un gioco three.js gira dentro il notebook senza installare niente. Python serve solo come “contenitore”. Gemini in Colab risulta disponibile anche senza abbonamento, con limiti di uso, per maggiorenni nei Paesi supportati; non c’è però una conferma ufficiale aggiornata, quindi PRIMA della lezione provate con un account Google gratuito che il pulsante compaia. Fate usare l’account personale: gli account istituzionali possono avere Gemini disattivato. Se Gemini in Colab non c’è o finisce le richieste: gemini.google.com (gratis) in un’altra scheda, oppure la cella di partenza.' },
   },
   {
     sec: 'Laboratorio', cls: 'warm',
@@ -322,13 +377,13 @@ const SLIDES = [
     sec: 'Laboratorio', cls: 'warm',
     html: () => `${head('Laboratorio', 'Poi si itera: richieste da provare')}${colab.followHTML()}`,
     init: colab.followInit,
-    notes: { t: 8, who: 'AB', text: 'Lasciate questa slide proiettata mentre lavorano. Girate tra i banchi. Il “🐞” è il modello di segnalazione di un errore; il “🧠” collega al corso di Python: farsi spiegare il codice.' },
+    notes: { t: 6, who: 'AB', text: 'Lasciate questa slide proiettata mentre lavorano. Girate tra i banchi. Il “🐞” è il modello di segnalazione di un errore; il “🧠” collega al corso di Python: farsi spiegare il codice.' },
   },
   {
     sec: 'Laboratorio', cls: 'warm',
     html: () => `${head('Piano B', 'La cella di partenza, già funzionante')}${colab.starterHTML()}`,
     init: colab.starterInit,
-    notes: { t: 1, who: 'AB', text: 'Per chi è bloccato o se Gemini non risponde: questa cella funziona da sola. Da qui si possono chiedere modifiche a Gemini. Se il gioco non compare: serve la connessione a internet (three.js arriva da jsdelivr).' },
+    notes: { t: 1, who: 'AB', text: 'Per chi è bloccato o se Gemini non risponde: questa cella funziona da sola, senza nessuna IA e senza abbonamenti. Da qui si possono chiedere modifiche a Gemini (in Colab o su gemini.google.com). Se il gioco non compare: serve la connessione a internet (three.js arriva da jsdelivr).' },
   },
   {
     sec: 'Laboratorio', cls: 'warm',
@@ -336,7 +391,7 @@ const SLIDES = [
       ${flipCards([
         { ico: '⬜', front: 'Non compare niente', sub: 'clic', back: 'Chiedi: <i>“La cella non mostra niente. Controlla che l’import di three.js sia un modulo ES dall’URL di jsdelivr e che l’HTML sia restituito con IPython.display.HTML.”</i>' },
         { ico: '⌨️', front: 'I tasti non vanno', sub: 'clic', back: 'Prima <b>clicca sul gioco</b>. Se ancora non va: <i>“Le frecce non muovono il personaggio. Ascolta i tasti sul riquadro del gioco con tabindex=0.”</i>' },
-        { ico: '🐢', front: 'Troppo lento o veloce', sub: 'clic', back: 'Sii preciso: <i>“Il personaggio è troppo veloce: dimezza la velocità”</i>, non <i>“sistemalo”</i>.' },
+        { ico: '✨', front: 'Gemini non c’è o è finito', sub: 'clic', back: 'Il pulsante non compare o hai esaurito le richieste gratuite? Apri <b>gemini.google.com</b> (gratis) in un’altra scheda e copia il codice nella cella. Oppure parti dalla <b>cella di partenza</b>.' },
         { ico: '🌀', front: 'Si è rotto tutto', sub: 'clic', back: 'Torna alla <b>versione che funzionava</b> (Ctrl+Z o la cella di prima) e chiedi la modifica in un passo più piccolo.' },
       ], { cols: 4, height: 440 })}`,
     init: bindFlips,
