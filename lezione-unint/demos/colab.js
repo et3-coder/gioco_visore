@@ -79,12 +79,12 @@ renderer.setAnimationLoop(() => {
 """)`;
 
 export const FOLLOWUPS = [
-  ['🏆', 'Aggiungi un messaggio “Hai vinto!” quando ho raccolto tutto, e un pulsante per ricominciare.'],
-  ['⏱️', 'Aggiungi un timer di 60 secondi visibile in alto: se finisce il tempo, il gioco mostra “Tempo scaduto”.'],
-  ['🎥', 'Fai in modo che la camera segua il personaggio da dietro, in modo morbido.'],
-  ['🔊', 'Aggiungi un suono breve quando raccolgo un oggetto, generato con la Web Audio API (niente file esterni).'],
-  ['🐞', 'Non succede niente quando premo le frecce. Spiegami perché e correggi il codice.'],
-  ['🧠', 'Spiegami il codice riga per riga, in modo semplice, come a chi sta imparando a programmare.'],
+  ['01', 'Aggiungi un messaggio “Hai vinto!” quando ho raccolto tutto, e un pulsante per ricominciare.'],
+  ['02', 'Aggiungi un timer di 60 secondi visibile in alto: se finisce il tempo, il gioco mostra “Tempo scaduto”.'],
+  ['03', 'Fai in modo che la camera segua il personaggio da dietro, in modo morbido.'],
+  ['04', 'Aggiungi un suono breve quando raccolgo un oggetto, generato con la Web Audio API (niente file esterni).'],
+  ['05', 'Non succede niente quando premo le frecce. Spiegami perché e correggi il codice.'],
+  ['06', 'Spiegami il codice riga per riga, in modo semplice, come a chi sta imparando a programmare.'],
 ];
 
 function build(sel) {
@@ -110,11 +110,11 @@ export function builderHTML() {
   return `<div class="row grow" style="gap:24px">
     <div class="col" style="gap:6px">
       ${GROUPS.map((g) => `<div class="pgroup"><b>${g.name}</b><div class="chips">${g.opts.map((o, i) => `<button class="chip${i === 0 ? ' on' : ''}" data-g="${g.k}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
-      <button class="btn light" id="pbRnd" style="align-self:flex-start;font-size:20px">🎲 A caso</button>
+      <button class="btn light" id="pbRnd" style="align-self:flex-start;font-size:20px">Combinazione casuale</button>
     </div>
     <div class="col" style="flex:1.05;gap:10px">
       <div class="prompt grow" id="pbOut"></div>
-      <div class="row" style="gap:12px;align-items:center"><button class="btn o" id="pbCopy">📋 Copia il prompt</button><span class="small">Incollalo in Gemini: in Colab oppure su gemini.google.com (gratis)</span></div>
+      <div class="row" style="gap:12px;align-items:center"><button class="btn o" id="pbCopy">Copia il prompt</button><span class="small">Incollalo in Gemini: in Colab oppure su gemini.google.com (gratis)</span></div>
     </div>
   </div>`;
 }
@@ -133,7 +133,7 @@ export function builderInit(root) {
 
 export function followHTML() {
   return `<div class="grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:center">
-    ${FOLLOWUPS.map(([i, t]) => `<div class="card"><div class="ico">${i}</div><p style="flex:1;font-size:22px">“${esc(t)}”</p><button class="btn light" data-copy="${esc(t)}" style="align-self:flex-start;font-size:18px;padding:8px 14px">📋 Copia</button></div>`).join('')}
+    ${FOLLOWUPS.map(([i, t]) => `<div class="card"><span class="num">${i}</span><p style="flex:1;font-size:22px">“${esc(t)}”</p><button class="btn light" data-copy="${esc(t)}" style="align-self:flex-start;font-size:18px;padding:8px 14px">Copia</button></div>`).join('')}
   </div>`;
 }
 export function followInit(root) {
@@ -145,7 +145,7 @@ export function starterHTML() {
     <div class="code" style="flex:1.6;font-size:13.5px">${codeHTML(STARTER.split('\n'))}</div>
     <div class="col" style="gap:16px">
       <div class="card accent"><h3>Come si usa</h3><ul style="padding-left:24px"><li style="font-size:21px">Copia, incolla in una cella di Colab, ▶ esegui.</li><li style="font-size:21px">Clicca sul gioco, poi usa le frecce.</li><li style="font-size:21px">Poi chiedi modifiche a Gemini (in Colab o su gemini.google.com): “aggiungi…”, “cambia…”.</li></ul></div>
-      <button class="btn o big" id="stCopy">📋 Copia la cella</button>
+      <button class="btn o big" id="stCopy">Copia la cella</button>
       <p class="small">Funziona da sola, senza nessuna IA e senza abbonamenti. È il gioco “minimo” da cui partire se il prompt non funziona al primo colpo.</p>
     </div>
   </div>`;

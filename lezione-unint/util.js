@@ -44,7 +44,7 @@ export function codeHTML(lines, cls = []) {
 export function flipCards(items, { cols = items.length, height = 300 } = {}) {
   return `<div class="grow" style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:22px;align-content:center">${items.map((it) => `
     <div class="flip" style="height:${height}px"><div class="in">
-      <div class="face front"><div class="ico">${it.ico || '💬'}</div><b>${it.front}</b>${it.sub ? `<small>${it.sub}</small>` : ''}</div>
+      <div class="face front">${it.ico ? `<span class="num">${it.ico}</span>` : ''}<b>${it.front}</b>${it.sub ? `<small>${it.sub}</small>` : ''}</div>
       <div class="face back">${it.back}</div>
     </div></div>`).join('')}</div>`;
 }
@@ -64,13 +64,13 @@ export async function copy(text, btn) {
   const old = btn?.textContent;
   try {
     await navigator.clipboard.writeText(text);
-    if (btn) btn.textContent = '✅ Copiato';
+    if (btn) btn.textContent = 'Copiato';
   } catch {
     // ripiego per i browser che non permettono la copia (es. pagina aperta da file)
     const ta = document.createElement('textarea');
     ta.value = text; document.body.appendChild(ta); ta.select();
     const ok = document.execCommand('copy'); ta.remove();
-    if (btn) btn.textContent = ok ? '✅ Copiato' : 'Seleziona e copia a mano';
+    if (btn) btn.textContent = ok ? 'Copiato' : 'Seleziona e copia a mano';
   }
   if (btn) setTimeout(() => (btn.textContent = old), 1600);
 }
@@ -84,5 +84,5 @@ export function loadThree() {
 }
 export function threeError(box, err) {
   if (err) console.error(err);
-  box.insertAdjacentHTML('beforeend', '<div class="err">⚠️ Non riesco a caricare three.js.<br>Serve la connessione a internet.</div>');
+  box.insertAdjacentHTML('beforeend', '<div class="err">Non riesco a caricare three.js.<br>Serve la connessione a internet.</div>');
 }

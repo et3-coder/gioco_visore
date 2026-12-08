@@ -34,7 +34,7 @@ function interpret(text, s) {
   if (/prato|pavimento|terreno|erba|cielo|mondo|scena/.test(t) && !s.floor) { n.floor = true; said.push('ho creato il prato e il cielo'); }
   const col = Object.keys(COLORS).find((c) => new RegExp('\\b' + c).test(t));
   if (/cubo/.test(t)) {
-    if (!s.cube) { n.cube = true; n.bug = true; if (col) n.cubeColor = COLORS[col]; said.push(`ho aggiunto un cubo ${col || 'rosso'} che ruota su se stesso 🎉`); }
+    if (!s.cube) { n.cube = true; n.bug = true; if (col) n.cubeColor = COLORS[col]; said.push(`ho aggiunto un cubo ${col || 'rosso'} che ruota su se stesso.`); }
     else if (col && COLORS[col] !== s.cubeColor) { n.cubeColor = COLORS[col]; said.push(`ho colorato il cubo di ${col}`); }
   }
   if (/monet/.test(t)) {
@@ -149,12 +149,12 @@ export function html() {
   return `<div class="row grow" style="gap:18px">
     <div class="col" style="flex:none;width:420px;gap:10px">
       <div class="chat grow card" id="vsChat" style="padding:14px;background:var(--soft)"></div>
-      <div class="input"><input id="vsIn" placeholder="Scrivi una richiesta…" autocomplete="off"><button class="btn" id="vsSend">➤</button></div>
+      <div class="input"><input id="vsIn" placeholder="Scrivi una richiesta…" autocomplete="off"><button class="btn" id="vsSend">Invia</button></div>
       <div class="chips" id="vsChips" style="max-height:200px;overflow-y:auto"></div>
     </div>
     <div class="col" style="gap:10px">
       <div class="view3d grow" id="vsView" tabindex="0"><div class="hud" id="vsHud"></div><div class="hint">clic qui, poi frecce e spazio · trascina per ruotare</div></div>
-      <div class="row" style="gap:10px;align-items:center"><button class="btn light" id="vsHint" style="font-size:18px;padding:8px 14px">💡 Dov’è l’errore?</button><button class="btn light" id="vsReset" style="font-size:18px;padding:8px 14px">↺ Da capo</button><span class="small" style="font-size:16px">Simulazione: risposte preparate, ma il codice è three.js vero.</span></div>
+      <div class="row" style="gap:10px;align-items:center"><button class="btn light" id="vsHint" style="font-size:18px;padding:8px 14px">Mostra l’errore</button><button class="btn light" id="vsReset" style="font-size:18px;padding:8px 14px">Ricomincia</button><span class="small" style="font-size:16px">Simulazione: risposte preparate, ma il codice è three.js vero.</span></div>
     </div>
     <div class="code" id="vsCode" style="flex:1.05;font-size:14.5px"></div>
   </div>`;
@@ -191,7 +191,7 @@ export function init(root) {
       else typing.innerHTML = 'Non c’è niente da annullare.';
     } else if (r.vague) {
       typing.classList.add('err');
-      typing.innerHTML = 'Più bello come? 🤔 Posso cambiare <b>luci</b>, <b>colori</b>, aggiungere <b>oggetti</b> o <b>effetti</b>… Dimmi cosa vuoi vedere.';
+      typing.innerHTML = 'Più bello come? Posso cambiare <b>luci</b>, <b>colori</b>, aggiungere <b>oggetti</b> o <b>effetti</b>… Dimmi cosa vuoi vedere.';
     } else if (!r.said.length) {
       typing.classList.add('err');
       typing.innerHTML = 'Non ho capito cosa cambiare (oppure è già così). Prova a dire <b>cosa</b> vuoi vedere, <b>dove</b> e <b>come</b> si comporta.';
@@ -277,8 +277,8 @@ function makeWorld(THREE, OrbitControls, view, hud) {
   }
   function updateHud() {
     const parts = [];
-    if (s.player && s.coins) parts.push(`🪙 ${score} / ${s.coins}`);
-    if (s.vr) parts.push('🥽 VR attivo');
+    if (s.player && s.coins) parts.push(`Monete ${score} / ${s.coins}`);
+    if (s.vr) parts.push('VR attiva');
     hud.textContent = parts.join('   ');
   }
   function frame() {
