@@ -246,3 +246,10 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
 .ccnum { position: absolute; top: -10px; left: -10px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; z-index: 2; }
 .ccchip .ccnum, .ccmode .ccnum { top: -14px; left: -14px; width: 24px; height: 24px; font-size: 13px; }
 .ccbig { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 24px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+
+/* schermata vera della scheda Code con le zone cliccabili */
+.ccshot { position: relative; flex: none; height: 100%; aspect-ratio: 1500 / 1007; max-width: 64%; align-self: center; border: 1px solid var(--line); }
+.ccshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ccshot .zone { position: absolute; background: none; padding: 0; border-radius: 3px; }
+.ccshot .zone:hover, .ccshot .zone.sel { outline: 3px solid #9fc2f0; outline-offset: 1px; background: rgba(159, 194, 240, .12); }
+.ccshot .ccnum { top: 50%; left: -14px; transform: translateY(-50%); box-shadow: 0 0 0 2px #fff; }

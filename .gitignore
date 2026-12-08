@@ -3,3 +3,6 @@
 *.png
 *.webp
 .claude/
+
+# eccezione: la schermata della scheda Code serve alle slide
+!lezione-unint/img/*.png

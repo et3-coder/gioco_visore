@@ -56,5 +56,5 @@ util.js             aiuti: evidenziazione del codice, diff, carte da girare, cop
 demos/vibesim.js    il simulatore di vibe coding (regole in interpret(), codice in codeFor())
 demos/anatomy.js    l'anatomia di un mondo 3D
 demos/colab.js      costruttore di prompt, prompt per iterare, cella di partenza (STARTER)
-demos/claudecode.js ricostruzione cliccabile della scheda Code di Claude (zone in ZONES)
+demos/claudecode.js schermata vera della scheda Code (img/claude-code.png) con le zone cliccabili in ZONES
 ```

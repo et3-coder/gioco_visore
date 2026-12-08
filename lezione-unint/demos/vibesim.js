@@ -1,7 +1,7 @@
 // Demo "vibe coding simulato": si scrive una richiesta, l'"IA" (simulata, a regole) aggiorna il codice three.js
 // e la scena 3D accanto si ricostruisce. Il codice mostrato è vero three.js e corrisponde a ciò che si vede.
 // C'è un errore voluto: il cubo "che ruota" non ruota (= al posto di +=). La classe deve accorgersene.
-import { $, $$, esc, wait, codeHTML, diff, loadThree, threeError } from '../util.js?v=20261208';
+import { $, $$, esc, wait, codeHTML, diff, loadThree, threeError } from '../util.js?v=20261208b';
 
 const CHIPS = [
   'Crea un prato verde con il cielo azzurro',

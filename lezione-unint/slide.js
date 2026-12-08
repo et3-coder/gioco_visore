@@ -1,11 +1,11 @@
 // Slide della lezione "Videogiochi nei mondi virtuali con il vibe coding" (UNINT, LM-52, corso di IA).
 // 90 minuti, due relatori. Frecce per avanzare, N per le note, F per lo schermo intero, T per il cronometro.
 // Nessun dato viene salvato: il quiz resta solo nella pagina aperta.
-import { $, $$, esc, flipCards, bindFlips } from './util.js?v=20261208';
-import * as vibesim from './demos/vibesim.js?v=20261208';
-import * as anatomy from './demos/anatomy.js?v=20261208';
-import * as colab from './demos/colab.js?v=20261208';
-import * as claudecode from './demos/claudecode.js?v=20261208';
+import { $, $$, esc, flipCards, bindFlips } from './util.js?v=20261208b';
+import * as vibesim from './demos/vibesim.js?v=20261208b';
+import * as anatomy from './demos/anatomy.js?v=20261208b';
+import * as colab from './demos/colab.js?v=20261208b';
+import * as claudecode from './demos/claudecode.js?v=20261208b';
 
 // Nomi di chi parla: cambiateli qui (A e B compaiono nelle note di ogni slide)
 const SPEAKERS = { A: 'Elena', B: 'Luca' };
@@ -255,7 +255,7 @@ const SLIDES = [
     sec: 'Il nostro caso',
     html: () => `${head('Com’è impostato', 'La scheda Code, pezzo per pezzo')}${claudecode.html()}`,
     init: claudecode.init,
-    notes: { t: 3, who: 'B', text: 'Cliccate i numeri da 1 a 7: tutti gli esempi vengono dalla sessione in cui è nato “I tre amici robot”. È uno schema semplificato, non l’interfaccia vera: se volete, a fine lezione mostrate l’app reale dal vostro PC. Punti da sottolineare: modalità piano (prima il piano, poi il codice), permessi (il push lo abbiamo fatto noi), anteprima nel browser (si controlla da solo, ma nel visore no).' },
+    notes: { t: 3, who: 'B', text: 'Cliccate i numeri da 1 a 7 sulla schermata vera della sessione in cui è nato “I tre amici robot” (l’inizio della sessione: la prima richiesta e le domande del piano). Punti da sottolineare: modalità piano (prima le domande e il piano, poi il codice), modalità Auto (il push lo abbiamo fatto noi), anteprima nel browser (si controlla da solo, ma nel visore no).' },
   },
   {
     sec: 'Il nostro caso',
