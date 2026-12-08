@@ -1,7 +1,7 @@
 // Demo "anatomia di un mondo 3D": una piccola scena three.js e degli interruttori per accendere e spegnere
 // i suoi ingredienti (scena, camera, luci, oggetti, game loop, fisica, input, vista del visore).
 // Per ogni ingrediente si vede il pezzo di codice che lo crea.
-import { $, $$, codeHTML, loadThree, threeError } from '../util.js';
+import { $, $$, codeHTML, loadThree, threeError } from '../util.js?v=20261208';
 
 const PARTS = [
   { k: 'scene', name: 'Scena', on: true, label: 'cielo',

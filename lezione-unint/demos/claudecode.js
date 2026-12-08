@@ -1,7 +1,7 @@
 // Ricostruzione interattiva (schema semplificato, non l'interfaccia vera) della scheda Code dell'app desktop di Claude,
 // come l'abbiamo usata per creare "I tre amici robot". Ogni zona numerata, cliccata, spiega a cosa serve
 // e cosa è successo davvero nella sessione in cui è nato il gioco.
-import { $, $$ } from '../util.js';
+import { $, $$ } from '../util.js?v=20261208';
 
 const ZONES = [
   { name: 'La cartella di lavoro',

@@ -45,6 +45,7 @@ poi apri http://localhost:8070/lezione-unint/ (il server serve tutta la cartella
 `../robot-vr/`). Le scene 3D usano three.js da internet: senza rete il resto delle slide funziona.
 
 Online (dopo la pubblicazione su GitHub Pages): `https://et3-coder.github.io/gioco_visore/lezione-unint/`.
+GitHub Pages fa tenere i file in cache al browser per 10 minuti: dopo ogni modifica cambiate il numero `?v=` in `index.html`, in cima a `slide.js` e nelle demo, così si scarica subito la versione nuova.
 
 ## File
 ```

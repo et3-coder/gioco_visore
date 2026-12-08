@@ -1,14 +1,14 @@
 // Slide della lezione "Videogiochi nei mondi virtuali con il vibe coding" (UNINT, LM-52, corso di IA).
 // 90 minuti, due relatori. Frecce per avanzare, N per le note, F per lo schermo intero, T per il cronometro.
 // Nessun dato viene salvato: il quiz resta solo nella pagina aperta.
-import { $, $$, esc, flipCards, bindFlips } from './util.js';
-import * as vibesim from './demos/vibesim.js';
-import * as anatomy from './demos/anatomy.js';
-import * as colab from './demos/colab.js';
-import * as claudecode from './demos/claudecode.js';
+import { $, $$, esc, flipCards, bindFlips } from './util.js?v=20261208';
+import * as vibesim from './demos/vibesim.js?v=20261208';
+import * as anatomy from './demos/anatomy.js?v=20261208';
+import * as colab from './demos/colab.js?v=20261208';
+import * as claudecode from './demos/claudecode.js?v=20261208';
 
 // Nomi di chi parla: cambiateli qui (A e B compaiono nelle note di ogni slide)
-const SPEAKERS = { A: 'Relatore A', B: 'Relatore B' };
+const SPEAKERS = { A: 'Elena', B: 'Luca' };
 const COURSE = 'Corso di Intelligenza Artificiale · LM-52 · UNINT';
 const FOOTER = 'UNINT · LM-52 · Corso di Intelligenza Artificiale';
 const ONLINE = 'https://et3-coder.github.io/gioco_visore/lezione-unint/';

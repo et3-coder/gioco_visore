@@ -1,7 +1,7 @@
 // Laboratorio in Google Colab: costruttore di prompt, prompt per iterare e cella di partenza.
 // Il trucco: Colab mostra l'HTML prodotto da una cella Python (IPython.display.HTML), quindi un gioco three.js
 // gira direttamente nel notebook, senza installare niente.
-import { $, $$, esc, copy, codeHTML } from '../util.js';
+import { $, $$, esc, copy, codeHTML } from '../util.js?v=20261208';
 
 const GROUPS = [
   { k: 'mondo', name: 'Mondo', opts: ['un’isola tropicale', 'una città futuristica di notte', 'lo spazio con i pianeti', 'una foresta incantata', 'un laboratorio di robot'] },
