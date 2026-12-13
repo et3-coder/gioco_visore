@@ -1,60 +1,59 @@
-# Videogiochi nei mondi virtuali con il vibe coding
+# Laboratorio: un gioco 3D con l'IA, in Google Colab
 
-Slide interattive per la lezione al **corso di Intelligenza Artificiale della LM-52 (UNINT)**: 90 minuti, due relatori.
-Gli studenti sono principianti di programmazione e usano **Google Colab** sul proprio PC.
+Slide interattive per la lezione **pratica** al **corso di Intelligenza Artificiale della LM-52 (UNINT)**: 90 minuti,
+Elena e Luca. La teoria su vibe coding e Claude gli studenti l'hanno già fatta in un'altra lezione: qui ognuno costruisce
+da solo, sul proprio PC, un gioco 3D in **Google Colab** con **Gemini**, gratis.
 
 ## Come si usano
 - **→ / spazio**: avanti (le parti con l'animazione compaiono una alla volta) · **←**: indietro
-- **N**: note per chi parla (chi parla, minuti, cosa dire e cosa fare nella demo)
+- **N**: note per chi parla (chi parla, minuti, cosa dire e cosa fare)
 - **T**: cronometro della lezione (in basso a destra, con il totale previsto)
-- **F**: schermo intero · **Indice**: salta a una slide · `#12` nell'indirizzo apre la slide 12
-- Nelle demo 3D: **clic sulla scena**, poi frecce (e spazio); **Esc** per tornare alle frecce delle slide.
+- **F**: schermo intero · **Indice**: salta a una slide · `#5` nell'indirizzo apre la slide 5
+- Ogni richiesta e ogni cella ha il suo pulsante **Copia**: gli studenti aprono le slide sul proprio PC e copiano da lì.
 
 I nomi dei relatori si cambiano in cima a `slide.js` (`SPEAKERS`). Ogni slide nelle note dice se parla **A**, **B** o entrambi.
 
-## Scaletta (circa 85 minuti + margine)
-Non c'è una parte introduttiva su cosa sia un LLM: gli studenti la conoscono già dal corso.
-Stile accademico sobrio: fondo bianco, un solo colore d'accento, numeri al posto delle icone, piè di pagina con corso e numero di slide.
+## Scaletta (89 minuti)
+| Parte | Min | Cosa si fa |
+|---|---|---|
+| Apertura | 9 | titolo; cosa faremo e tre regole (una richiesta alla volta, prova sempre, tieni la cella che funziona); preparazione di Colab e Gemini |
+| Il gioco a tappe | 39 | cinque tappe uguali per tutti: **mondo**, **personaggio**, **monete e punteggio**, **nemico e fine partita**, **rifinitura** (timer, camera, suono) |
+| Caccia all'errore | 6 | una cella con un errore voluto da scoprire giocando e far correggere a Gemini descrivendolo bene |
+| Fase libera | 25 | idee copiabili per trasformare il gioco (aspetto, regole, difficoltà, interfaccia e suono); farsi spiegare il codice |
+| Chiusura | 10 | alcuni studenti mostrano il proprio gioco; cosa portare a casa |
 
-| Parte | Min | Chi | Cosa c'è di interattivo |
-|---|---|---|---|
-| Apertura | 3 | A+B | titolo e programma |
-| Vibe coding | 21 | A | slider del dettaglio del prompt; **simulatore**: richieste a parole → codice three.js (righe nuove evidenziate) → scena 3D giocabile, con un **errore voluto** da trovare |
-| Mondi virtuali | 15 | B | spettro realtà–virtualità; WebXR; **anatomia di un mondo 3D** (interruttori per scena, camera, luci, oggetti, game loop, fisica, input, vista del visore) |
-| Il nostro caso | 17 | B | *I tre amici robot* (pulsante per aprirlo); **come l'abbiamo creato con Claude Code**: ricostruzione cliccabile della scheda Code e la sessione vera in cui è nato il gioco (richieste reali, errori e correzioni); chi ha fatto cosa |
-| Laboratorio | 22 | A+B | **costruttore di prompt** per Gemini in Colab, prompt per iterare, cella di partenza pronta (tutto con il pulsante Copia). Tutto gratuito |
-| Chiusura | 7 | A | responsabilità, **quiz** per alzata di mano, riepilogo |
+Ogni tappa ha la stessa struttura: la richiesta da copiare, **Funziona se…** (cosa controllare), **Se non va**
+(cosa scrivere a Gemini) e la **cella di recupero**, cioè il gioco già pronto a quella tappa, per chi resta indietro.
 
-## Il laboratorio in Colab
+## Come funziona il gioco in Colab
 Colab mostra l'HTML restituito da una cella Python (`IPython.display.HTML`): così un gioco three.js gira dentro il
-notebook senza installare niente. Il prompt generato chiede a Gemini proprio questo formato; la slide “Piano B” ha una
-cella già funzionante da copiare. Serve la connessione a internet (three.js arriva da jsdelivr).
-Prima della lezione conviene provare un prompt in Colab, perché l'interfaccia di Gemini in Colab cambia spesso.
+notebook senza installare niente. La richiesta della tappa 1 contiene i vincoli tecnici che servono (three.js 0.160 da
+jsdelivr, una sola cella, riquadro di 480 px che riceve i tasti dopo un clic). Serve la connessione a internet.
+
+Le celle di recupero nascono tutte da un unico modello in `demos/lab.js` (`GIOCO`): ogni riga che finisce con `//@N`
+compare dalla tappa N in poi; `//@Nbug` e `//@Nok` distinguono la versione con l'errore voluto. Sono state provate
+tutte: movimento, bordo del prato, monete, vittoria, sconfitta, R per ricominciare, timer.
 
 **Nessun abbonamento.** Colab gratuito con il runtime standard (niente GPU né Colab Pro), three.js gratuito, nessuna chiave
-API; il prompt lo chiede esplicitamente. Gemini in Colab risulta disponibile anche senza abbonamento, con limiti di uso
-(per maggiorenni, nei Paesi supportati), ma va verificato prima con un account Google personale gratuito: gli account
-istituzionali possono averlo disattivato. Alternative gratuite: gemini.google.com in un'altra scheda, oppure la cella di
-partenza, che funziona senza nessuna IA.
+API. Gemini in Colab risulta disponibile anche senza abbonamento, con limiti di uso (per maggiorenni, nei Paesi
+supportati), ma **va verificato prima** con un account Google personale gratuito: gli account istituzionali possono
+averlo disattivato. Alternative gratuite: gemini.google.com in un'altra scheda, oppure le celle di recupero.
 
 ## Avviarle sul PC
 ```powershell
 powershell -ExecutionPolicy Bypass -File serve.ps1
 ```
-poi apri http://localhost:8070/lezione-unint/ (il server serve tutta la cartella, così funzionano anche i link a
-`../robot-vr/`). Le scene 3D usano three.js da internet: senza rete il resto delle slide funziona.
+poi apri http://localhost:8070/lezione-unint/.
 
 Online (dopo la pubblicazione su GitHub Pages): `https://et3-coder.github.io/gioco_visore/lezione-unint/`.
-GitHub Pages fa tenere i file in cache al browser per 10 minuti: dopo ogni modifica cambiate il numero `?v=` in `index.html`, in cima a `slide.js` e nelle demo, così si scarica subito la versione nuova.
+GitHub Pages fa tenere i file in cache al browser per 10 minuti: dopo ogni modifica cambiate il numero `?v=` in
+`index.html`, in cima a `slide.js` e in `demos/lab.js`, così si scarica subito la versione nuova.
 
 ## File
 ```
-index.html          pagina, barra in basso, importmap di three.js
-slide.js            tutte le slide (testi, note, tempi) e il motore
-slide.css           stile
-util.js             aiuti: evidenziazione del codice, diff, carte da girare, copia, caricamento di three.js
-demos/vibesim.js    il simulatore di vibe coding (regole in interpret(), codice in codeFor())
-demos/anatomy.js    l'anatomia di un mondo 3D
-demos/colab.js      costruttore di prompt, prompt per iterare, cella di partenza (STARTER)
-demos/claudecode.js schermata vera della scheda Code con le zone cliccabili in ZONES; img/claude-code.png resta solo sul PC (non è in Git), online la slide mostra un avviso
+index.html     pagina, barra in basso
+slide.js       tutte le slide (testi, note, tempi) e il motore
+slide.css      stile
+util.js        aiuti: copia negli appunti e altre funzioni comuni
+demos/lab.js   le tappe (TAPPE), il modello del gioco (GIOCO) e le celle di recupero, l'errore voluto, le idee della fase libera
 ```

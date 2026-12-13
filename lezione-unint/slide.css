@@ -106,96 +106,6 @@ code { font-family: Consolas, "Cascadia Mono", monospace; background: var(--soft
 .arow p { font-size: 22px; }
 .arow .min { font-size: 24px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* passi in fila con frecce */
-.flow { display: flex; align-items: center; gap: 14px; }
-.flow .arrow { font-size: 34px; color: var(--muted); flex: none; }
-.flow .card { flex: 1; align-self: stretch; justify-content: center; }
-
-/* carte da girare */
-.flip { perspective: 1200px; cursor: pointer; }
-.flip .in { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
-.flip.open .in { transform: rotateY(180deg); }
-.flip .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 4px; padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.flip .front { background: var(--navy); color: #fff; }
-.flip .front .num { color: #9fc2f0; font-size: 26px; }
-.flip .front b { font-size: 30px; font-weight: 600; }
-.flip .front small { font-size: 16px; color: #9fb0cb; letter-spacing: 1px; text-transform: uppercase; }
-.flip .back { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); transform: rotateY(180deg); font-size: 22px; line-height: 1.45; color: var(--ink); }
-.flip .back b { font-size: 23px; }
-
-/* codice */
-.code { background: #111a2b; color: #e6ebf5; border-radius: 4px; padding: 14px 0; font: 19px/1.5 Consolas, "Cascadia Mono", "Courier New", monospace; overflow: auto; }
-.code .ln { padding: 0 20px; white-space: pre; min-height: 1.5em; }
-.code .ln.new { background: rgba(120, 170, 230, .18); box-shadow: inset 4px 0 0 #7fb0ea; animation: codeIn .4s both; }
-.code .ln.bug { background: rgba(200, 70, 80, .28); box-shadow: inset 4px 0 0 #e06470; }
-.code .ln.cur { background: rgba(120, 170, 230, .18); box-shadow: inset 4px 0 0 #7fb0ea; }
-@keyframes codeIn { from { opacity: 0; } to { opacity: 1; } }
-.code .c { color: #7d89a3; font-style: italic; } .code .s { color: #e3c08d; } .code .k { color: #b9a3e3; font-weight: 600; } .code .n { color: #8fd0ef; }
-.code::-webkit-scrollbar { width: 10px; height: 10px; } .code::-webkit-scrollbar-thumb { background: #33415e; border-radius: 5px; }
-
-/* chat del simulatore */
-.chat { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
-.msg { border-radius: 4px; padding: 10px 14px; font-size: 19px; line-height: 1.38; max-width: 92%; }
-.msg.u { align-self: flex-end; background: var(--accent); color: #fff; }
-.msg.a { align-self: flex-start; background: #fff; border: 1px solid var(--line); }
-.msg.a.err { background: #fbf0f1; border-color: #e5b9be; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; font-size: 17px; color: var(--ink); }
-.chip:hover { border-color: var(--accent); }
-.chip.used { opacity: .45; }
-.chip.fix { border-color: var(--ko); color: var(--ko); font-weight: 600; }
-.input { display: flex; gap: 8px; }
-.input input { flex: 1; font-size: 19px; padding: 10px 14px; border-radius: 4px; border: 1px solid var(--line); outline: none; }
-.input input:focus { border-color: var(--accent); }
-
-/* riquadro 3D */
-.view3d { position: relative; border-radius: 4px; overflow: hidden; background: #0d1627; min-height: 0; }
-.view3d canvas { display: block; width: 100% !important; height: 100% !important; }
-.view3d .hud { position: absolute; left: 14px; top: 12px; color: #fff; font-size: 19px; font-weight: 600; text-shadow: 0 1px 3px #000; pointer-events: none; }
-.view3d .hint { position: absolute; right: 14px; bottom: 10px; color: #cfd8ea; font-size: 15px; pointer-events: none; }
-.view3d .err { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; text-align: center; padding: 40px; }
-
-/* interruttori */
-.toggles { display: flex; flex-direction: column; gap: 10px; }
-.tog { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; font-size: 22px; font-weight: 600; color: var(--ink); text-align: left; }
-.tog .sw { width: 46px; height: 24px; border-radius: 12px; background: #cfd6e2; position: relative; flex: none; transition: background .2s; }
-.tog .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
-.tog.on .sw { background: var(--accent); }
-.tog.on .sw::after { left: 25px; }
-.tog.sel { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
-
-/* barre */
-.barrow { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; color: var(--ink); }
-input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
-
-/* costruttore di prompt */
-.pgroup { display: flex; flex-direction: column; gap: 6px; }
-.pgroup b { font-size: 17px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
-.pgroup .chips .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-.prompt { background: var(--soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 18px 22px; font-size: 20px; line-height: 1.45; white-space: pre-wrap; overflow-y: auto; }
-
-/* linea del tempo */
-.tl { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
-.tl button { flex: 1; background: none; border-radius: 0; border-bottom: 3px solid transparent; padding: 10px 6px 12px; font-size: 18px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
-.tl button .ico { font-size: 15px; letter-spacing: 1px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tl button:hover { color: var(--ink); }
-.tl button.sel { color: var(--ink); border-bottom-color: var(--accent); }
-.tl button.sel .ico { color: var(--accent); }
-
-/* spettro realtà-virtuale */
-.spectrum { position: relative; height: 6px; background: linear-gradient(90deg, #c9d3e1, var(--accent)); display: flex; justify-content: space-between; margin-bottom: 14px; }
-.spectrum span { position: relative; top: 14px; font-size: 16px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
-
-/* quiz */
-.qopt { background: #fff; font-size: 25px; padding: 14px 22px; text-align: left; border-radius: 4px; border: 1px solid var(--line); color: var(--ink); display: flex; gap: 18px; align-items: baseline; }
-.qopt b { color: var(--accent); font-weight: 600; }
-.qopt:hover { border-color: var(--accent); }
-.qopt.right { background: #eaf4ee; border-color: var(--ok); box-shadow: inset 3px 0 0 var(--ok); }
-.qopt.wrong { background: #f8ecee; border-color: var(--ko); box-shadow: inset 3px 0 0 var(--ko); }
-.dots { display: flex; gap: 8px; }
-.dots i { width: 28px; height: 3px; background: var(--line); }
-.dots i.cur { background: var(--accent); }
-
 /* barra in basso (solo per chi presenta) */
 #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #0f1e36; color: #dfe6f3; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 16px; }
 #bar button { background: #1a2d4d; color: #fff; padding: 7px 14px; font-size: 16px; }
@@ -217,42 +127,22 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
 #menuClose { margin-top: 14px; background: var(--accent); color: #fff; padding: 8px 18px; }
 .toast { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 4px; font-size: 18px; z-index: 20; }
 
-/* ricostruzione della scheda Code (schema semplificato) */
-.ccwin { background: #fbfaf7; border: 1px solid #d9d4c7; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; font-size: 17px; min-height: 0; }
-.cctop { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #efece4; border-bottom: 1px solid #d9d4c7; }
-.ccdots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #d4cfc2; margin-right: 6px; }
-.ccchip { background: #fff; border: 1px solid #d9d4c7; border-radius: 4px; padding: 4px 10px; font-size: 16px; }
-.ccbody { flex: 1; display: grid; grid-template-columns: 200px 1fr 290px; min-height: 0; }
-.ccside { border-right: 1px solid #e3dfd4; padding: 12px; display: flex; flex-direction: column; gap: 5px; font-size: 15px; color: #4a4a44; font-family: Consolas, "Cascadia Mono", monospace; }
-.cclabel { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8a867a; margin: 0; font-family: "Segoe UI", system-ui, sans-serif; }
-.ccmain { display: flex; flex-direction: column; gap: 10px; padding: 12px; min-width: 0; }
-.ccchat { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px; border-radius: 4px; }
-.ccmsg { border-radius: 6px; padding: 8px 12px; line-height: 1.35; max-width: 90%; }
-.ccmsg.u { align-self: flex-end; background: #ece7dc; }
-.ccmsg.a { align-self: flex-start; background: #fff; border: 1px solid #e3dfd4; }
-.ccperm { background: #fff8e6; border: 1px solid #ecd28c; border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
-.ccbtns { display: flex; gap: 8px; } .ccbtns i { font-style: normal; background: #fff; border: 1px solid #d9d4c7; border-radius: 4px; padding: 2px 10px; }
-.cctasks { background: #fff; border: 1px solid #e3dfd4; border-radius: 4px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-family: Consolas, "Cascadia Mono", monospace; }
-.ccinput { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #d9d4c7; border-radius: 6px; padding: 8px 10px; }
-.ccmode { background: #e8f1ff; color: #2b5bb8; border-radius: 4px; padding: 4px 10px; font-weight: 600; font-size: 15px; }
-.ccph { flex: 1; color: #9a968a; }
-.ccsend { background: #c96442; color: #fff; border-radius: 4px; padding: 2px 10px; font-size: 15px; }
-.ccprev { border-left: 1px solid #e3dfd4; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f4f2ec; }
-.ccurl { background: #fff; border: 1px solid #d9d4c7; border-radius: 4px; padding: 4px 10px; font-size: 14px; color: #555; }
-.ccmini { flex: 1; background: #fff; border-radius: 4px; border: 1px solid #e3dfd4; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
-.ccmini i { height: 22px; border-radius: 3px; background: #eef1f6; } .ccmini i.ok { background: #dfe9f5; }
-.zone { position: relative; cursor: pointer; outline: 0 solid var(--accent); }
-.zone:hover, .zone.sel { outline: 3px solid var(--accent); outline-offset: 2px; }
-.ccnum { position: absolute; top: -10px; left: -10px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; z-index: 2; }
-.ccchip .ccnum, .ccmode .ccnum { top: -14px; left: -14px; width: 24px; height: 24px; font-size: 13px; }
-.ccbig { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 24px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
 
-/* schermata vera della scheda Code con le zone cliccabili */
-.ccshot { position: relative; flex: none; height: 100%; aspect-ratio: 1500 / 1007; max-width: 64%; align-self: center; border: 1px solid var(--line); }
-.ccshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.ccshot .zone { position: absolute; background: none; padding: 0; border-radius: 3px; }
-.ccshot .zone:hover, .ccshot .zone.sel { outline: 3px solid #9fc2f0; outline-offset: 1px; background: rgba(159, 194, 240, .12); }
-.ccshot .ccnum { top: 50%; left: -14px; transform: translateY(-50%); box-shadow: 0 0 0 2px #fff; }
-.ccshot.noimg { background: var(--soft); display: flex; align-items: center; justify-content: center; }
-.ccshot.noimg img, .ccshot.noimg .zone { display: none; }
-.ccshot.noimg::after { content: 'La schermata della scheda Code si vede solo nella copia delle slide sul PC di chi presenta.'; font-size: 22px; color: var(--muted); padding: 40px; text-align: center; }
+/* richieste da copiare */
+.prompt { background: var(--soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 18px 22px; font-size: 20px; line-height: 1.45; white-space: pre-wrap; overflow-y: auto; }
+.pcopy { position: relative; padding-right: 120px; }
+.pcopy .num { display: block; margin-bottom: 4px; }
+.pcopy .btn { position: absolute; top: 12px; right: 12px; font-size: 17px; padding: 6px 14px; }
+
+/* una tappa: richiesta a sinistra, controlli e recupero a destra */
+.tappa { display: flex; gap: 26px; min-height: 0; }
+.tappa .card { padding: 16px 22px; gap: 6px; }
+.tappa .card h3 { font-size: 23px; }
+.tappa .card p, .tappa li { font-size: 19px; line-height: 1.4; }
+.tappa .btn { font-size: 18px; padding: 8px 16px; }
+
+/* idee della fase libera e domande sul codice */
+.ideas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-content: center; }
+.idea { padding: 14px 18px; gap: 10px; justify-content: space-between; }
+.idea p { font-size: 18px; line-height: 1.4; }
+.idea .btn { align-self: flex-start; font-size: 16px; padding: 5px 12px; }
